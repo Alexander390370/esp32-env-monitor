@@ -1,10 +1,23 @@
-# ESP32-C3 校园温湿度监测网络
+﻿# ESP32-C3 校园温湿度监测网络
 
-`ESP32-C3` `LoRa SX1278` `DHT22` `PlatformIO` `SQLite`
+> 基于 ESP32-C3 + LoRa SX1278 + DHT22 的校园温湿度监测网络
+>
+> 多节点组网 · 网关汇聚 · WiFi 上传 · 实时看板
 
-基于 ESP32-C3 + LoRa SX1278 + DHT22 的校园温湿度监测网络，支持多节点 LoRa 组网、网关 WiFi 汇聚上传、网页实时看板。
+<div align="center">
 
----
+### ![ESP32-C3](https://img.shields.io/badge/ESP32--C3_SuperMini-E7352C?style=flat-square&logo=espressif&logoColor=white) ![PlatformIO](https://img.shields.io/badge/PlatformIO-Arduino-FF7F00?style=flat-square&logo=platformio&logoColor=white)
+
+![LoRa](https://img.shields.io/badge/LoRa-SX1278_433MHz-9B59B6?style=flat-square) ![DHT22](https://img.shields.io/badge/DHT22-±0.5℃-2ECC71?style=flat-square) ![WiFi](https://img.shields.io/badge/WiFi-2.4GHz_Only-3498DB?style=flat-square&logo=wifi&logoColor=white) ![Gateway](https://img.shields.io/badge/Mode-Node_×N_+_Gateway-E67E22?style=flat-square)
+
+![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=flat-square&logo=python&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white) ![MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
+
+[![Stars](https://img.shields.io/github/stars/Alexander390370/esp32-env-monitor?style=social)](https://github.com/Alexander390370/esp32-env-monitor/stargazers)
+[![Forks](https://img.shields.io/github/forks/Alexander390370/esp32-env-monitor?style=social)](https://github.com/Alexander390370/esp32-env-monitor/network/members)
+[![Last Commit](https://img.shields.io/github/last-commit/Alexander390370/esp32-env-monitor?color=blue&style=flat-square)](https://github.com/Alexander390370/esp32-env-monitor/commits)
+[![Repo Size](https://img.shields.io/github/repo-size/Alexander390370/esp32-env-monitor?style=flat-square)](https://github.com/Alexander390370/esp32-env-monitor)
+
+</div>
 
 ## 功能特性
 
@@ -44,7 +57,7 @@
 ## 快速开始
 
 ```bash
-# 1. 接线（见 docs/使用说明.md）
+# 1. 接线（见 使用说明.md）
 # 2. 改配置（双击或在命令行运行）
 python 配置工具.py
 
@@ -52,7 +65,7 @@ python 配置工具.py
 pio run -e gateway -t upload --upload-port COMx
 
 # 4. 启动服务端
-cd server
+cd 02_服务端
 python env_server.py
 
 # 5. 浏览器打开
@@ -77,12 +90,12 @@ python env_server.py
 ## 项目结构
 
 ```
-├── firmware/
+├── 01_固件源码/
 │   ├── main.cpp          节点/网关共用代码
 │   └── platformio.ini    两个编译环境
-├── server/
+├── 02_服务端/
 │   └── env_server.py     PC 服务端（网页 + API + SQLite）
-├── docs/
+├── 03_文档/
 │   └── 使用说明.md
 ├── 配置工具.py            改 WiFi 和 IP 的工具
 ├── 查本机IP.bat
@@ -97,7 +110,7 @@ python env_server.py
 
 - **WiFi 必须 2.4GHz**（ESP32-C3 不支持 5GHz）
 - 服务器地址填电脑的局域网 IP，换网络需要重新配置
-- 首次使用请先阅读 `docs/` 下的详细文档
+- 首次使用请先阅读 `03_文档/` 下的详细文档
 
 ---
 
